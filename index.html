@@ -62,12 +62,14 @@
 
           <!-- 360 Viewport -->
           <div class="viewport-360" id="viewport360">
-            <!-- Images are loaded dynamically in JS -->
-            <img id="carImage" src="assets/car/car_0.png" alt="Sleek sports car" draggable="false">
-            
-            <!-- Hotspots Container -->
-            <div class="hotspots-container" id="hotspotsContainer">
-              <!-- Dynamically positioned hotspots -->
+            <div class="car-image-wrapper">
+              <!-- Images are loaded dynamically in JS -->
+              <img id="carImage" src="assets/car/car_0.jpg" alt="Honda Accord Sedan" draggable="false">
+              
+              <!-- Hotspots Container -->
+              <div class="hotspots-container" id="hotspotsContainer">
+                <!-- Dynamically positioned hotspots -->
+              </div>
             </div>
             
             <!-- Floor Reflection / Ambient Glow -->
@@ -141,7 +143,7 @@
         </div>
 
         <!-- Service Card 2 -->
-        <div class="service-card" data-hotspot="wheels">
+        <div class="service-card" data-hotspot="wheels_front">
           <div class="card-glow"></div>
           <div class="card-content">
             <div class="card-icon">
@@ -393,6 +395,6 @@
     </div>
   </footer>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=2"></script>
 </body>
 </html>

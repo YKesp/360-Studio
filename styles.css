@@ -298,10 +298,17 @@ a {
   cursor: grabbing;
 }
 
+.car-image-wrapper {
+  position: relative;
+  height: 90%; /* Scale to fit viewport height */
+  max-width: 95%;
+  /* aspect-ratio is controlled dynamically in JS */
+}
+
 .viewport-360 img {
-  max-width: 90%;
-  max-height: 90%;
-  object-fit: contain;
+  width: 100%;
+  height: 100%;
+  display: block;
   pointer-events: none;
   z-index: 2;
   filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.6));

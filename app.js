@@ -3,7 +3,7 @@
    ========================================================================== */
 
 // 1. Hotspots Configuration for 360° Car Views (Exterior)
-// Angles: 0 (Front), 1 (Front-Right), 2 (Right), 3 (Rear-Right), 4 (Rear), 5 (Rear-Left), 6 (Left), 7 (Front-Left)
+// 36 frames total: 0 (Front), 9 (Right Side), 18 (Rear), 27 (Left Side)
 const hotspotsConfig = {
   engine: {
     title: "Stage 3 Precision Engine Tuning",
@@ -14,12 +14,7 @@ const hotspotsConfig = {
       { label: "Software Config", val: "Apex Custom Dyno Map" },
       { label: "Fuel Requirement", val: "93 Octane / E85 Support" }
     ],
-    targetFrame: 0, // Rotates to front (frame 0) to highlight the engine
-    frames: {
-      0: { x: 50, y: 55 },
-      1: { x: 38, y: 58 },
-      7: { x: 62, y: 58 }
-    }
+    targetFrame: 0 // Front view
   },
   mirrors: {
     title: "Carbon Fiber Aerodynamic Side Mirrors",
@@ -30,14 +25,7 @@ const hotspotsConfig = {
       { label: "Indicators", val: "Dynamic Sequential LED" },
       { label: "Weight Savings", val: "-1.2 kg per pair" }
     ],
-    targetFrame: 2, // Rotates to side
-    frames: {
-      0: { x: 28, y: 54 }, // Left mirror (front view)
-      1: { x: 26, y: 53 }, // Left mirror (front-right view)
-      2: { x: 28, y: 49 }, // Mirror (right side view)
-      6: { x: 72, y: 49 }, // Mirror (left side view)
-      7: { x: 74, y: 53 }  // Right mirror (front-left view)
-    }
+    targetFrame: 9 // Right side view
   },
   doorlock: {
     title: "Flush Comfort-Access Door Systems",
@@ -48,32 +36,29 @@ const hotspotsConfig = {
       { label: "Lock Cylinder", val: "Biometric & RFID Enabled" },
       { label: "Soft Close", val: "Soft-Close Vacuum Actuated" }
     ],
-    targetFrame: 2,
-    frames: {
-      1: { x: 62, y: 62 },
-      2: { x: 55, y: 58 },
-      6: { x: 45, y: 58 },
-      7: { x: 38, y: 62 }
-    }
+    targetFrame: 9 // Right side view
   },
-  wheels: {
-    title: "Track Suspension & Braking",
+  wheels_front: {
+    title: "Track Suspension & Front Braking",
     icon: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>`,
-    description: "Fully-adjustable performance coilovers paired with carbon-ceramic brake systems and bespoke forged alloy wheels for unmatched grip and cornering stability.",
+    description: "Fully-adjustable performance coilovers paired with front carbon-ceramic brake systems and bespoke forged alloy wheels for unmatched grip and cornering stability.",
     specs: [
-      { label: "Calipers", val: "Monoblock 6-Piston Brembo" },
+      { label: "Front Calipers", val: "Brembo 6-Piston Monoblock" },
       { label: "Wheel Weight", val: "-4.2 kg Per Wheel (Forged)" },
       { label: "Suspension", val: "3-Way Adjustable Coilovers" }
     ],
-    targetFrame: 2, // Rotates to side (frame 2) to show the wheels
-    frames: {
-      1: { x: 74, y: 72 }, // Front right wheel
-      2: { x: 73, y: 72 }, // Right front wheel
-      3: { x: 34, y: 72 }, // Right rear wheel
-      5: { x: 66, y: 72 }, // Left rear wheel
-      6: { x: 27, y: 72 }, // Left front wheel
-      7: { x: 26, y: 72 }  // Front left wheel
-    }
+    targetFrame: 9 // Right side view
+  },
+  wheels_rear: {
+    title: "Track Suspension & Rear Braking",
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>`,
+    description: "Bespoke rear chassis stiffening, lightweight forged rear rims, and 4-piston calipers for rear balance and vehicle pitch control during hard deceleration.",
+    specs: [
+      { label: "Rear Calipers", val: "Brembo 4-Piston Monoblock" },
+      { label: "Brake Rotors", val: "380mm Drilled Carbon-Ceramic" },
+      { label: "Stabilizer Bars", val: "Adjustable Sway Bar Links" }
+    ],
+    targetFrame: 9 // Right side view
   },
   exhaust: {
     title: "Surgical Titanium Exhaust Array",
@@ -84,12 +69,7 @@ const hotspotsConfig = {
       { label: "Weight Reduction", val: "-18.5 kg vs Stock" },
       { label: "Sound Level", val: "Valved Sport / Track Modes" }
     ],
-    targetFrame: 4, // Rotates to rear (frame 4) to show exhaust
-    frames: {
-      3: { x: 76, y: 64 },
-      4: { x: 50, y: 74 },
-      5: { x: 24, y: 64 }
-    }
+    targetFrame: 18 // Rear view
   },
   detailing: {
     title: "9H Graphene Ceramic Coating",
@@ -100,16 +80,12 @@ const hotspotsConfig = {
       { label: "Hydrophobicity", val: "Contact Angle > 115°" },
       { label: "Styling Kits", val: "Dry Carbon Aero Accents" }
     ],
-    targetFrame: 2, // Rotates to side (frame 2) or front
-    frames: {
-      0: { x: 50, y: 36 },
-      2: { x: 50, y: 44 },
-      6: { x: 50, y: 44 }
-    }
+    targetFrame: 9
   }
 };
 
 // 1.1 Hotspots Configuration for Cabin (Interior)
+// Positioned precisely to match dashboard view (Unsplash photo-1617814076367-b759c7d7e738)
 const interiorHotspotsConfig = {
   steering: {
     title: "Carbon Fiber F1-Style Steering Wheel",
@@ -120,8 +96,8 @@ const interiorHotspotsConfig = {
       { label: "Paddle Shifters", val: "Magnetic Carbon Fiber" },
       { label: "Tech Features", val: "LED Shift Indicators" }
     ],
-    x: 32, // Steering wheel position on assets/interior.png
-    y: 62
+    x: 34, // Centered steering wheel
+    y: 57
   },
   lcd: {
     title: "Apex Command Center LCD Display",
@@ -132,8 +108,8 @@ const interiorHotspotsConfig = {
       { label: "Telemetry", val: "Real-time G-Force & Boost Pressure" },
       { label: "OS", val: "Apex Performance HUD OS v4.1" }
     ],
-    x: 54, // Centered display screen position
-    y: 53
+    x: 61, // Center touchscreen display
+    y: 52
   },
   speakers: {
     title: "Bespoke Kevlar Audio Arrays",
@@ -144,8 +120,8 @@ const interiorHotspotsConfig = {
       { label: "Speakers", val: "14-Speaker Surround Sound" },
       { label: "Crossover", val: "Custom High-Fidelity Active DAC" }
     ],
-    x: 10, // Door card speaker location
-    y: 73
+    x: 6, // Left door speaker
+    y: 63
   },
   seats: {
     title: "Apex Carbon Bucket Racing Seats",
@@ -156,24 +132,25 @@ const interiorHotspotsConfig = {
       { label: "Weight Savings", val: "-14 kg Per Seat vs Stock" },
       { label: "Harness", val: "4-Point & 6-Point Harness Ready" }
     ],
-    x: 82, // Driver/passenger bucket seat area
-    y: 65
+    x: 82, // Passenger seat headrest/shoulder area
+    y: 72
   }
 };
 
 // 2. State Variables
 let viewMode = 'exterior'; // 'exterior' or 'interior'
 let currentFrame = 0;
-const totalFrames = 8;
+const totalFrames = 36; // Updated to 36 frames
 const preloadedImages = [];
 let isDragging = false;
 let startX = 0;
-const pixelsPerFrame = 22; // Distance of drag to trigger a frame change
+const pixelsPerFrame = 10; // Swipe sensitivity scaled down for 36 frames
 let isAnimatingRotation = false;
 let activeHotspotKey = null;
 
 // DOM Elements
 const carImage = document.getElementById("carImage");
+const carImageWrapper = document.querySelector(".car-image-wrapper");
 const viewport360 = document.getElementById("viewport360");
 const hotspotsContainer = document.getElementById("hotspotsContainer");
 const prevBtn = document.getElementById("prevBtn");
@@ -206,7 +183,7 @@ function preloadCarImages() {
   
   for (let i = 0; i < totalFrames; i++) {
     const img = new Image();
-    img.src = `assets/car/car_${i}.png`;
+    img.src = `assets/car/car_${i}.jpg`; // Preload jpg files
     img.onload = () => {
       loadedCount++;
       if (loadedCount === totalFrames) {
@@ -223,15 +200,106 @@ function preloadCarImages() {
   }
 }
 
+// 3.5 Mathematically calculate coordinates to align hotspots with car features at any frame
+function getExteriorHotspotCoords(key, frame) {
+  // Engine (Hood) - visible when facing front (around frame 0)
+  if (key === 'engine') {
+    if (frame <= 4 || frame >= 32) {
+      let x = (frame <= 4) ? (50 - frame * 3.5) : (50 + (36 - frame) * 3.5);
+      return { x: x, y: 69 };
+    }
+  }
+  
+  // Side Mirrors - visible on side profiles
+  else if (key === 'mirrors') {
+    // Right side mirror
+    if (frame >= 1 && frame <= 17) {
+      let x = 28 + (frame - 1) * 0.5;
+      let y = 53 + Math.abs(frame - 9) * 0.35;
+      return { x: x, y: y };
+    }
+    // Left side mirror
+    if (frame >= 19 && frame <= 35) {
+      let x = 72 - (frame - 27) * 0.5;
+      let y = 53 + Math.abs(frame - 27) * 0.35;
+      return { x: x, y: y };
+    }
+  }
+  
+  // Door locks/handles - visible on flat side profiles
+  else if (key === 'doorlock') {
+    // Right side door handle
+    if (frame >= 5 && frame <= 13) {
+      let x = 53 - (frame - 9) * 2.25;
+      return { x: x, y: 58 };
+    }
+    // Left side door handle
+    if (frame >= 23 && frame <= 31) {
+      let x = 47 + (frame - 27) * 2.25;
+      return { x: x, y: 58 };
+    }
+  }
+  
+  // Front Wheels - visible on side profiles
+  else if (key === 'wheels_front') {
+    // Front right wheel
+    if (frame >= 4 && frame <= 14) {
+      let x = 76 + (frame - 9) * 1.2;
+      return { x: x, y: 77 };
+    }
+    // Front left wheel
+    if (frame >= 22 && frame <= 32) {
+      let x = 24 + (frame - 27) * 1.2;
+      return { x: x, y: 77 };
+    }
+  }
+  
+  // Rear Wheels - visible on side profiles
+  else if (key === 'wheels_rear') {
+    // Rear right wheel
+    if (frame >= 4 && frame <= 14) {
+      let x = 26 + (frame - 9) * 0.8;
+      return { x: x, y: 77 };
+    }
+    // Rear left wheel
+    if (frame >= 22 && frame <= 32) {
+      let x = 74 + (frame - 27) * 0.8;
+      return { x: x, y: 77 };
+    }
+  }
+  
+  // Detailing (Paint Coating) - visible on side doors
+  else if (key === 'detailing') {
+    if (frame >= 5 && frame <= 13) {
+      let x = 48 - (frame - 9) * 1.5;
+      return { x: x, y: 48 };
+    }
+    if (frame >= 23 && frame <= 31) {
+      let x = 52 + (frame - 27) * 1.5;
+      return { x: x, y: 48 };
+    }
+  }
+  
+  // Exhaust Array - visible when facing rear (around frame 18)
+  else if (key === 'exhaust') {
+    if (frame >= 14 && frame <= 22) {
+      let x = 50 + (frame - 18) * 3.5;
+      return { x: x, y: 79 };
+    }
+  }
+  
+  return null; // Hidden on other frames
+}
+
 // 4. Update Slider Frame
 function updateFrame(frameIndex) {
   if (viewMode !== 'exterior') return;
   
-  // Wrap index around 0 to 7
+  // Wrap index around 0 to 35
   currentFrame = (frameIndex % totalFrames + totalFrames) % totalFrames;
   
   // Update image source
-  carImage.src = `assets/car/car_${currentFrame}.png`;
+  carImage.src = `assets/car/car_${currentFrame}.jpg`;
   
   // Update progress bar UI
   const progressPct = (currentFrame / (totalFrames - 1)) * 100;
@@ -248,12 +316,11 @@ function renderHotspots() {
   hotspotsContainer.innerHTML = "";
   
   if (viewMode === 'exterior') {
-    // Check which hotspots are active on this frame
+    // Generate exterior hotspots dynamically based on math placement
     Object.keys(hotspotsConfig).forEach((key) => {
-      const config = hotspotsConfig[key];
-      if (config.frames[currentFrame]) {
-        const coord = config.frames[currentFrame];
-        createHotspotElement(key, coord.x, coord.y);
+      const coords = getExteriorHotspotCoords(key, currentFrame);
+      if (coords) {
+        createHotspotElement(key, coords.x, coords.y);
       }
     });
   } else {
@@ -330,6 +397,9 @@ function setViewMode(mode) {
       Drag horizontally to spin the vehicle
     `;
     // Restore exterior car image
+    if (carImageWrapper) {
+      carImageWrapper.style.aspectRatio = "16/9";
+    }
     updateFrame(currentFrame);
     selectHotspot("engine");
   } else {
@@ -341,6 +411,9 @@ function setViewMode(mode) {
       Explore the premium cockpit layout & telemetry
     `;
     // Set interior image
+    if (carImageWrapper) {
+      carImageWrapper.style.aspectRatio = "1600/2277";
+    }
     carImage.src = "assets/interior.png";
     selectHotspot("steering");
   }
@@ -374,7 +447,7 @@ function spinToTargetFrame(targetFrame, callback) {
     
     setTimeout(() => {
       requestAnimationFrame(step);
-    }, 100); // Speed of auto spin between frames
+    }, 60); // Faster step delay suited for 36 frames
   };
   
   requestAnimationFrame(step);
@@ -677,6 +750,9 @@ document.querySelectorAll(".nav-link").forEach(link => {
 // 14. Initialization
 window.addEventListener("DOMContentLoaded", () => {
   preloadCarImages();
+  if (carImageWrapper) {
+    carImageWrapper.style.aspectRatio = "16/9";
+  }
   updateFrame(0);
   selectHotspot("engine");
   calculateQuote();
