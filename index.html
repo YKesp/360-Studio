@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apex Performance Clinic | Interactive 360° Car Experience</title>
+  <meta name="description" content="Experience specialized automotive tuning, paint correction, and precision engineering at Apex Auto. Explore custom performance upgrades with our interactive 360° virtual garage.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Header Navigation -->
+  <header class="app-header">
+    <div class="container header-container">
+      <a href="#" class="logo">
+        APEX<span>CLINIC</span>
+      </a>
+      <nav class="nav-menu">
+        <a href="#studio" class="nav-link">360° Studio</a>
+        <a href="#services" class="nav-link">Signature Upgrades</a>
+        <a href="#estimator" class="nav-link">Build Estimator</a>
+        <a href="#showcase" class="nav-link">Restoration Labs</a>
+      </nav>
+      <div class="header-cta">
+        <a href="#estimator" class="btn btn-primary">Book Upgrade</a>
+      </div>
+      <button class="menu-toggle" aria-label="Toggle Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section" id="studio">
+    <div class="container hero-container">
+      <div class="hero-intro">
+        <div class="badge">Next-Gen Virtual Garage</div>
+        <h1>Perfection From <span class="text-glow">Every Angle</span></h1>
+        <p class="hero-subtitle">
+          Rotate our flagship tuner supercar to examine custom upgrades. Click on the interactive hotspots to inspect engines, exhaust systems, wheel geometry, and aerodynamic styling.
+        </p>
+      </div>
+
+      <!-- 360 Viewport Container -->
+      <div class="studio-viewport-wrapper">
+        <div class="loader-overlay" id="loaderOverlay">
+          <div class="spinner"></div>
+          <p>Calibrating 3D Viewport...</p>
+        </div>
+
+        <div class="viewport-card">
+          <!-- View Mode Toggle -->
+          <div class="view-mode-toggle">
+            <button class="toggle-btn active" id="extToggleBtn">Exterior 360°</button>
+            <button class="toggle-btn" id="intToggleBtn">Interior Cockpit</button>
+          </div>
+
+          <!-- 360 Viewport -->
+          <div class="viewport-360" id="viewport360">
+            <!-- Images are loaded dynamically in JS -->
+            <img id="carImage" src="assets/car/car_0.png" alt="Sleek sports car" draggable="false">
+            
+            <!-- Hotspots Container -->
+            <div class="hotspots-container" id="hotspotsContainer">
+              <!-- Dynamically positioned hotspots -->
+            </div>
+            
+            <!-- Floor Reflection / Ambient Glow -->
+            <div class="floor-glow"></div>
+          </div>
+
+          <!-- Slider Controls -->
+          <div class="slider-controls">
+            <button class="control-btn prev-btn" id="prevBtn" aria-label="Rotate Left">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <div class="progress-track" id="progressTrack">
+              <div class="progress-bar" id="progressBar"></div>
+              <div class="rotation-handle" id="rotationHandle"></div>
+            </div>
+            <button class="control-btn next-btn" id="nextBtn" aria-label="Rotate Right">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+          
+          <div class="interaction-hint">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            Drag horizontally to spin the vehicle
+          </div>
+        </div>
+
+        <!-- Hotspot Detail Panel -->
+        <div class="hotspot-detail-panel" id="detailPanel">
+          <div class="panel-header">
+            <div class="panel-icon" id="panelIcon">
+              <!-- Inline SVG loaded by JS -->
+            </div>
+            <h3 id="panelTitle">Select a Hotspot</h3>
+          </div>
+          <div class="panel-body">
+            <p id="panelDescription">Click on the glowing points on the car above to inspect customized hardware upgrades and performance packages.</p>
+            <div class="spec-list" id="panelSpecs">
+              <!-- Specs loaded dynamically -->
+            </div>
+            <a href="#estimator" class="btn btn-secondary" id="panelCta">Configure Upgrade</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Signature Services Grid -->
+  <section class="services-section" id="services">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Signature Performance Upgrades</h2>
+        <p class="section-subtitle">Engineered to push parameters and elevate your driving experience. Click any service to inspect it on the 360° vehicle model above.</p>
+      </div>
+
+      <div class="services-grid">
+        <!-- Service Card 1 -->
+        <div class="service-card" data-hotspot="engine">
+          <div class="card-glow"></div>
+          <div class="card-content">
+            <div class="card-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+            </div>
+            <h3>Stage 1-3 ECU Tuning</h3>
+            <p>Unlock hidden potential with custom fuel mapping, ignition adjustments, and throttle mapping. Optimizes both power and efficiency.</p>
+            <div class="card-stats">
+              <div><span>Power Gain</span><strong>+85 HP</strong></div>
+              <div><span>Response</span><strong>Instant</strong></div>
+            </div>
+            <span class="card-link">Inspect on Vehicle &rarr;</span>
+          </div>
+        </div>
+
+        <!-- Service Card 2 -->
+        <div class="service-card" data-hotspot="wheels">
+          <div class="card-glow"></div>
+          <div class="card-content">
+            <div class="card-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
+            </div>
+            <h3>Track Wheels & Braking</h3>
+            <p>Carbon-ceramic braking assemblies, premium monoblock lightweight forged wheels, and high-traction performance tires.</p>
+            <div class="card-stats">
+              <div><span>Weight Loss</span><strong>-4.2kg/wheel</strong></div>
+              <div><span>Stop Dist.</span><strong>-15%</strong></div>
+            </div>
+            <span class="card-link">Inspect on Vehicle &rarr;</span>
+          </div>
+        </div>
+
+        <!-- Service Card 3 -->
+        <div class="service-card" data-hotspot="exhaust">
+          <div class="card-glow"></div>
+          <div class="card-content">
+            <div class="card-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 3a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3 3 3 0 0 0 3-3V6a3 3 0 0 0-3-3ZM6 3a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3 3 3 0 0 0 3-3V6a3 3 0 0 0-3-3Z"/><path d="M9 12h6"/></svg>
+            </div>
+            <h3>Exhaust Engineering</h3>
+            <p>Surgical titanium exhaust arrays, exhaust bypass valves, and high-flow catalytic converters designed for raw tone and exhaust clearing.</p>
+            <div class="card-stats">
+              <div><span>Sound db</span><strong>Variable</strong></div>
+              <div><span>Backpressure</span><strong>-40%</strong></div>
+            </div>
+            <span class="card-link">Inspect on Vehicle &rarr;</span>
+          </div>
+        </div>
+
+        <!-- Service Card 4 -->
+        <div class="service-card" data-hotspot="detailing">
+          <div class="card-glow"></div>
+          <div class="card-content">
+            <div class="card-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3>Ceramic Shield & Aero</h3>
+            <p>Nanotechnology 9H ceramic coatings, premium Paint Protection Film (PPF), and dry carbon aerodynamic dynamic styling kits.</p>
+            <div class="card-stats">
+              <div><span>Hardness</span><strong>9H Graphene</strong></div>
+              <div><span>Warranty</span><strong>7 Years</strong></div>
+            </div>
+            <span class="card-link">Inspect on Vehicle &rarr;</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Showcase (Before / After Paint Restoration) -->
+  <section class="showcase-section" id="showcase">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Paint Correction Showcase</h2>
+        <p class="section-subtitle">Drag the interactive slider to view the transformation from swirl-marked paintwork to a flawless ceramic-coated finish.</p>
+      </div>
+
+      <!-- Before/After Slider Container -->
+      <div class="comparison-slider-container">
+        <!-- Before image (underneath) -->
+        <div class="image-before">
+          <img src="assets/paint_before.png" alt="Scratched paint finish (Before)" id="beforeImg">
+          <div class="label-badge label-before">Swirled & Scratched (Before)</div>
+        </div>
+        
+        <!-- After image (overlay, clipped) -->
+        <div class="image-after" id="afterImageWrapper">
+          <img src="assets/paint_after.png" alt="Glossy ceramic coating finish (After)" id="afterImg">
+          <div class="label-badge label-after">Apex Ceramic Coated (After)</div>
+        </div>
+
+        <!-- Handle -->
+        <div class="slider-handle" id="sliderHandle">
+          <div class="handle-line"></div>
+          <div class="handle-button">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m18 8-4 4 4 4M6 8l4 4-4 4"/></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Cost Estimator -->
+  <section class="estimator-section" id="estimator">
+    <div class="container estimator-container">
+      <div class="estimator-info">
+        <div class="badge">Instant Quote</div>
+        <h2>Configure Your <span class="text-glow">Performance Build</span></h2>
+        <p>
+          Select your vehicle platform and choose the custom services you wish to execute. Our real-time quoting engine will estimate the cost, power enhancements, and completion timeline instantly.
+        </p>
+        <div class="calculator-total-card">
+          <div class="total-heading">Estimated Total</div>
+          <div class="total-amount" id="totalAmount">$0</div>
+          <div class="estimator-stats">
+            <div class="est-stat-box">
+              <span class="est-stat-label">Power Output</span>
+              <span class="est-stat-val" id="totalPower">+0 HP</span>
+            </div>
+            <div class="est-stat-box">
+              <span class="est-stat-label">Time Required</span>
+              <span class="est-stat-val" id="totalTime">0 Days</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Estimator Form -->
+      <div class="estimator-form-wrapper">
+        <form class="estimator-form" id="estimatorForm" onsubmit="event.preventDefault();">
+          <h3>Build Details</h3>
+          
+          <div class="form-group">
+            <label for="carClass">Vehicle Platform</label>
+            <select id="carClass" class="form-select">
+              <option value="coupe" data-multiplier="1.0">Performance Coupe (e.g. BMW M4, Porsche 911)</option>
+              <option value="sedan" data-multiplier="1.1">Sports Sedan (e.g. Audi RS6, Mercedes E63)</option>
+              <option value="suv" data-multiplier="1.2">Performance SUV (e.g. Urus, Porsche Cayenne)</option>
+              <option value="supercar" data-multiplier="1.4">Exotic / Supercar (e.g. Huracan, Ferrari F8)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Select Upgrades</label>
+            <div class="upgrade-options">
+              <!-- Option 1 -->
+              <label class="upgrade-checkbox-label">
+                <input type="checkbox" class="upgrade-checkbox" value="ecu" data-price="850" data-power="85" data-time="1">
+                <span class="checkbox-custom"></span>
+                <span class="checkbox-info">
+                  <span class="upgrade-name">Stage 1 ECU Flash Tuning</span>
+                  <span class="upgrade-desc">Software recalibration, removes factory speed limits</span>
+                </span>
+                <span class="upgrade-price">$850</span>
+              </label>
+
+              <!-- Option 2 -->
+              <label class="upgrade-checkbox-label">
+                <input type="checkbox" class="upgrade-checkbox" value="exhaust" data-price="1800" data-power="25" data-time="2">
+                <span class="checkbox-custom"></span>
+                <span class="checkbox-info">
+                  <span class="upgrade-name">Cat-Back Exhaust System</span>
+                  <span class="upgrade-desc">Premium stainless steel exhaust with valve controls</span>
+                </span>
+                <span class="upgrade-price">$1,800</span>
+              </label>
+
+              <!-- Option 3 -->
+              <label class="upgrade-checkbox-label">
+                <input type="checkbox" class="upgrade-checkbox" value="wheels" data-price="3200" data-power="0" data-time="2">
+                <span class="checkbox-custom"></span>
+                <span class="checkbox-info">
+                  <span class="upgrade-name">Forged Wheels & Brembo Brakes</span>
+                  <span class="upgrade-desc">Forged alloy rims with multi-piston performance caliper upgrade</span>
+                </span>
+                <span class="upgrade-price">$3,200</span>
+              </label>
+
+              <!-- Option 4 -->
+              <label class="upgrade-checkbox-label">
+                <input type="checkbox" class="upgrade-checkbox" value="ceramic" data-price="950" data-power="0" data-time="3">
+                <span class="checkbox-custom"></span>
+                <span class="checkbox-info">
+                  <span class="upgrade-name">Ceramic Coating & Detailing</span>
+                  <span class="upgrade-desc">9H premium graphene paint protection and machine correction</span>
+                </span>
+                <span class="upgrade-price">$950</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="bookingDate">Preferred Slot</label>
+            <input type="date" id="bookingDate" class="form-input" required>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block" id="bookBtn">Secure Booking Slot</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking Success Modal -->
+  <div class="modal" id="bookingModal">
+    <div class="modal-content">
+      <button class="modal-close" id="modalClose" aria-label="Close Modal">&times;</button>
+      <div class="modal-success-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      </div>
+      <h2>Booking Request Received</h2>
+      <p>Your configuration is locked! Our service advisors will contact you shortly to confirm your booking and arrange vehicle pickup.</p>
+      <div class="modal-details">
+        <p><strong>Configured Build:</strong> <span id="summaryBuild">Stage 1 ECU Tuning</span></p>
+        <p><strong>Estimated Total:</strong> <span id="summaryPrice" class="text-glow">$850</span></p>
+        <p><strong>Preferred Date:</strong> <span id="summaryDate">2026-07-20</span></p>
+      </div>
+      <button class="btn btn-primary" id="modalOk">Back to Studio</button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    <div class="container footer-container">
+      <div class="footer-about">
+        <a href="#" class="logo">
+          APEX<span>CLINIC</span>
+        </a>
+        <p>Precision tuning, detailing, and custom engineering garage. We transform vehicles into high-performance art pieces.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#studio">360° Studio</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#estimator">Estimator</a></li>
+          <li><a href="#showcase">Restoration</a></li>
+        </ul>
+      </div>
+      <div class="footer-hours">
+        <h4>Working Hours</h4>
+        <ul>
+          <li><span>Monday - Friday:</span> <strong>8:00 AM - 6:00 PM</strong></li>
+          <li><span>Saturday:</span> <strong>9:00 AM - 4:00 PM</strong></li>
+          <li><span>Sunday:</span> <strong>Closed (Track Day)</strong></li>
+        </ul>
+      </div>
+      <div class="footer-contact">
+        <h4>Location</h4>
+        <p>108 Carbon Fiber Way, Suite A<br>Performance District, CA 90210</p>
+        <p>Phone: <strong>(555) 360-APEX</strong></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container footer-bottom-container">
+        <p>&copy; 2026 Apex Auto Clinic. All Rights Reserved. Engineered by Antigravity.</p>
+        <div class="social-icons">
+          <!-- Short SVGs for Social Links -->
+          <a href="#" aria-label="Instagram">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37zM17.5 6.5h.01"/></svg>
+          </a>
+          <a href="#" aria-label="YouTube">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17z"/><path d="m10 15 5-3-5-3v6z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
