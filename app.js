@@ -96,8 +96,8 @@ const interiorHotspotsConfig = {
       { label: "Paddle Shifters", val: "Magnetic Carbon Fiber" },
       { label: "Tech Features", val: "LED Shift Indicators" }
     ],
-    x: 34, // Centered steering wheel
-    y: 57
+    x: 32, // Centered steering wheel
+    y: 62
   },
   lcd: {
     title: "Apex Command Center LCD Display",
@@ -108,8 +108,8 @@ const interiorHotspotsConfig = {
       { label: "Telemetry", val: "Real-time G-Force & Boost Pressure" },
       { label: "OS", val: "Apex Performance HUD OS v4.1" }
     ],
-    x: 61, // Center touchscreen display
-    y: 52
+    x: 54, // Center touchscreen display
+    y: 53
   },
   speakers: {
     title: "Bespoke Kevlar Audio Arrays",
@@ -120,8 +120,8 @@ const interiorHotspotsConfig = {
       { label: "Speakers", val: "14-Speaker Surround Sound" },
       { label: "Crossover", val: "Custom High-Fidelity Active DAC" }
     ],
-    x: 6, // Left door speaker
-    y: 63
+    x: 10, // Left door speaker
+    y: 73
   },
   seats: {
     title: "Apex Carbon Bucket Racing Seats",
@@ -133,7 +133,7 @@ const interiorHotspotsConfig = {
       { label: "Harness", val: "4-Point & 6-Point Harness Ready" }
     ],
     x: 82, // Passenger seat headrest/shoulder area
-    y: 72
+    y: 65
   }
 };
 
@@ -412,7 +412,7 @@ function setViewMode(mode) {
     `;
     // Set interior image
     if (carImageWrapper) {
-      carImageWrapper.style.aspectRatio = "1600/2277";
+      carImageWrapper.style.aspectRatio = "1/1";
     }
     carImage.src = "assets/interior.png";
     selectHotspot("steering");
